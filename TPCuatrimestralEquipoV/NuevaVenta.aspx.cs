@@ -120,7 +120,7 @@ namespace TPCuatrimestralEquipoV
 
                 txtPrecio.Text = producto.PrecioVenta.ToString("C");
                 txtDisponible.Text = producto.StockActual.ToString();
-                txtCantidad.Attributes["max"] = producto.StockActual.ToString();
+                //txtCantidad.Attributes["max"] = producto.StockActual.ToString();
             }
             catch (Exception ex)
             {

@@ -75,6 +75,7 @@
                     <a id="lnkMarcas" runat="server" href="~/Marcas" class="menu-opcion">Marcas</a>
                     <a id="lnkCategorias" runat="server" href="~/Categorias" class="menu-opcion">Categorías</a>
                     <a id="lnkReponer" runat="server" href="~/ProductosAReponer" class="menu-opcion">Productos a reponer</a>
+                    <a id="lnkAjustes" runat="server" href="~/Ajustes" class="menu-opcion">Ajustes de stock</a>
                     <% } %>
 
                     <span class="menu-seccion">CONTACTOS</span>

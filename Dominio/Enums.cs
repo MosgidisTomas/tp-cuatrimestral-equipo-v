@@ -15,6 +15,8 @@ namespace Dominio
     public enum TipoMovimiento
     {
         Compra = 1,
-        Venta = 2
+        Venta = 2,
+        AjusteIngreso = 3,
+        AjusteEgreso = 4
     }
 }

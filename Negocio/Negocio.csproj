@@ -44,6 +44,8 @@
     <Compile Include="EmailService.cs" />
     <Compile Include="EstadisticaNegocio.cs" />
     <Compile Include="MarcaNegocio.cs" />
+    <Compile Include="MotivoAjusteNegocio.cs" />
+    <Compile Include="MovimientoStockNegocio.cs" />
     <Compile Include="ProductoNegocio.cs" />
     <Compile Include="ClienteNegocio.cs" />
     <Compile Include="ProveedorNegocio.cs" />

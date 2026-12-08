@@ -30,7 +30,6 @@ namespace TPCuatrimestralEquipoV
             }
         }
 
-        // Pantallas a las que puede entrar el vendedor.
         private bool EsPaginaDeVendedor()
         {
             return Page is _Default || Page is NuevaVenta || Page is Ventas || Page is Factura
@@ -67,6 +66,9 @@ namespace TPCuatrimestralEquipoV
                 { "VerCompra", lnkCompras },
                 { "Productos", lnkProductos },
                 { "NuevoProductoForm", lnkProductos },
+                { "AjusteStock", lnkProductos },
+                { "HistorialProducto", lnkProductos },
+                { "Ajustes", lnkAjustes },
                 { "Marcas", lnkMarcas },
                 { "Categorias", lnkCategorias },
                 { "ProductosAReponer", lnkReponer },

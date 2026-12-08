@@ -186,6 +186,7 @@ namespace Negocio
             }
 
             AccesoDatos datos = new AccesoDatos();
+            MovimientoStockNegocio movimientos = new MovimientoStockNegocio();
             try
             {
                 datos.iniciarTransaccion();
@@ -205,29 +206,30 @@ namespace Negocio
                 foreach (DetalleVenta detalle in nueva.Detalles)
                 {
                     datos.setearConsulta(@"INSERT INTO DetalleVenta (IdVenta, IdProducto, Cantidad, PrecioUnitario)
-                                           VALUES (@idVenta, @idProducto, @cantidad, @precioUnitario)");
+                           VALUES (@idVenta, @idProducto, @cantidad, @precioUnitario)");
                     datos.setearParametro("@idVenta", nueva.Id);
                     datos.setearParametro("@idProducto", detalle.Producto.Id);
                     datos.setearParametro("@cantidad", detalle.Cantidad);
                     datos.setearParametro("@precioUnitario", detalle.PrecioUnitario);
                     datos.ejecutarAccion();
 
-                    datos.setearConsulta(@"UPDATE Productos SET StockActual = StockActual - @cantidad
-                                           OUTPUT INSERTED.StockActual
-                                           WHERE Id = @idProducto AND StockActual >= @cantidad");
-                    datos.setearParametro("@cantidad", detalle.Cantidad);
-                    datos.setearParametro("@idProducto", detalle.Producto.Id);
-                    if (datos.ejecutarAccionEscalar() == null)
-                        throw new InvalidOperationException("No hay stock suficiente de " + detalle.Producto.Nombre + ".");
+                    MovimientoStock mov = new MovimientoStock();
+                    mov.Producto = detalle.Producto;
+                    mov.Fecha = nueva.Fecha;
+                    mov.Tipo = TipoMovimiento.Venta;
+                    mov.Cantidad = detalle.Cantidad;
+                    mov.IdVenta = nueva.Id;
+                    mov.IdUsuario = nueva.Usuario.Id;
 
-                    datos.setearConsulta(@"INSERT INTO MovimientosStock (IdProducto, Fecha, Tipo, Cantidad, IdVenta)
-                                           VALUES (@idProducto, @fecha, @tipo, @cantidad, @idVenta)");
-                    datos.setearParametro("@idProducto", detalle.Producto.Id);
-                    datos.setearParametro("@fecha", nueva.Fecha);
-                    datos.setearParametro("@tipo", (int)TipoMovimiento.Venta);
-                    datos.setearParametro("@cantidad", detalle.Cantidad);
-                    datos.setearParametro("@idVenta", nueva.Id);
-                    datos.ejecutarAccion();
+                    try
+                    {
+                        movimientos.registrar(datos, mov);
+                    }
+                    catch (InvalidOperationException)
+                    {
+                        // registrar solo lanza esta excepción si no hay stock suficiente
+                        throw new InvalidOperationException("No hay stock suficiente de " + detalle.Producto.Nombre + ".");
+                    }
                 }
 
                 datos.confirmarTransaccion();

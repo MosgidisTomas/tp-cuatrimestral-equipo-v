@@ -42,15 +42,6 @@ namespace TPCuatrimestralEquipoV
         protected global::System.Web.UI.HtmlControls.HtmlAnchor lnkNuevaVenta;
 
         /// <summary>
-        /// Control lnkNuevaCompra.
-        /// </summary>
-        /// <remarks>
-        /// Campo generado automáticamente.
-        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
-        /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlAnchor lnkNuevaCompra;
-
-        /// <summary>
         /// Control lnkVentas.
         /// </summary>
         /// <remarks>
@@ -58,6 +49,15 @@ namespace TPCuatrimestralEquipoV
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlAnchor lnkVentas;
+
+        /// <summary>
+        /// Control lnkNuevaCompra.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlAnchor lnkNuevaCompra;
 
         /// <summary>
         /// Control lnkCompras.
@@ -105,6 +105,15 @@ namespace TPCuatrimestralEquipoV
         protected global::System.Web.UI.HtmlControls.HtmlAnchor lnkReponer;
 
         /// <summary>
+        /// Control lnkAjustes.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlAnchor lnkAjustes;
+
+        /// <summary>
         /// Control lnkClientes.
         /// </summary>
         /// <remarks>
@@ -134,11 +143,19 @@ namespace TPCuatrimestralEquipoV
         /// <summary>
         /// Control lblUsuario.
         /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblUsuario;
 
         /// <summary>
         /// Control lnkCerrarSesion.
         /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
         protected global::System.Web.UI.WebControls.LinkButton lnkCerrarSesion;
 
         /// <summary>

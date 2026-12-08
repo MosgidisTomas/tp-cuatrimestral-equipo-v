@@ -121,6 +121,7 @@ namespace Negocio
                 throw new InvalidOperationException("La compra tiene que tener al menos un producto.");
 
             AccesoDatos datos = new AccesoDatos();
+            MovimientoStockNegocio movimientos = new MovimientoStockNegocio();
             try
             {
                 datos.iniciarTransaccion();
@@ -137,26 +138,22 @@ namespace Negocio
                 foreach (DetalleCompra detalle in nueva.Detalles)
                 {
                     datos.setearConsulta(@"INSERT INTO DetalleCompra (IdCompra, IdProducto, Cantidad, PrecioUnitario)
-                                           VALUES (@idCompra, @idProducto, @cantidad, @precioUnitario)");
+                           VALUES (@idCompra, @idProducto, @cantidad, @precioUnitario)");
                     datos.setearParametro("@idCompra", nueva.Id);
                     datos.setearParametro("@idProducto", detalle.Producto.Id);
                     datos.setearParametro("@cantidad", detalle.Cantidad);
                     datos.setearParametro("@precioUnitario", detalle.PrecioUnitario);
                     datos.ejecutarAccion();
 
-                    datos.setearConsulta("UPDATE Productos SET StockActual = StockActual + @cantidad WHERE Id = @idProducto");
-                    datos.setearParametro("@cantidad", detalle.Cantidad);
-                    datos.setearParametro("@idProducto", detalle.Producto.Id);
-                    datos.ejecutarAccion();
-
-                    datos.setearConsulta(@"INSERT INTO MovimientosStock (IdProducto, Fecha, Tipo, Cantidad, IdCompra)
-                                           VALUES (@idProducto, @fecha, @tipo, @cantidad, @idCompra)");
-                    datos.setearParametro("@idProducto", detalle.Producto.Id);
-                    datos.setearParametro("@fecha", nueva.Fecha);
-                    datos.setearParametro("@tipo", (int)TipoMovimiento.Compra);
-                    datos.setearParametro("@cantidad", detalle.Cantidad);
-                    datos.setearParametro("@idCompra", nueva.Id);
-                    datos.ejecutarAccion();
+                    // Suma el stock y deja el movimiento, en la misma transacción
+                    MovimientoStock mov = new MovimientoStock();
+                    mov.Producto = detalle.Producto;
+                    mov.Fecha = nueva.Fecha;
+                    mov.Tipo = TipoMovimiento.Compra;
+                    mov.Cantidad = detalle.Cantidad;
+                    mov.IdCompra = nueva.Id;
+                    mov.IdUsuario = nueva.Usuario.Id;
+                    movimientos.registrar(datos, mov);
                 }
 
                 datos.confirmarTransaccion();
